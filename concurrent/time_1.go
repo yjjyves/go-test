@@ -11,6 +11,7 @@ func main() {
 	// var married bool
 
 	now := time.Now()
+
 	fmt.Println("秒时间戳: ", now.Unix())
 
 	fmt.Println("纳秒时间戳: ", now.UnixNano())

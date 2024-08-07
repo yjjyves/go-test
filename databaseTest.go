@@ -8,7 +8,7 @@ import (
 
 func main() {
 	start := time.Now()
-	uid := "241283550740148224"
+	uid := "38706754804228096"
 
 	uid_length := len(uid)
 

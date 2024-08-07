@@ -14,10 +14,14 @@ func main() {
 
 	// 构造一个消息
 	msg := &sarama.ProducerMessage{}
-	msg.Topic = "space_change_message1"
-	//msg.Value = sarama.StringEncoder("    {\"authBy\":\"1645395417530675201\",\"cstruId\":\"1678238074002055170\",\"projectId\":\"226556440674833951\",\"spaceIds\":[\"154107613\",\"154108442\",\"154135895\",\"154136596\",\"154302965\",\"154547376\",\"154548042\",\"154633392\",\"154668781\",\"154668905\",\"154670484\",\"154715507\",\"154778568\",\"154778571\"],\"taskId\":\"20230713000010\",\"taskName\":\"主任务测试-yjj-0713-1\",\"tenantId\":\"dcccvmvmrsptq3acr8hs\",\"type\":1}")
-	msg.Value = sarama.StringEncoder("{	\"data\": {		\"data\": \"{\"spaceId\":\"159878982\",\"parentSpaceId\":\"159867717\",\"time\":1689231905106,\"spaceName\":\"你在干什么\",\"bizType\":\"add\",\"bizCode\":\"spaceChange\"}\",		\"protocol\": 50101,		\"pv\": \"1.0\",		\"sign\": \"1157513867\",		\"t\": 1689231905107,		\"businessId\": \"dcccvmvmrsptq3acr8hs\"	},	\"count\": 0,	\"ct\": 0,	\"rt\": 0,	\"groupId\": null,	\"offsets\": null}")
+	msg.Topic = "community_device_change"
+	externalJSON := "{\"bizCode\":\"deleteDevice\",\"data\":{\"bizCode\":\"deleteDevice\",\"communityDeviceId\":\"1266451241103265792\",\"devId\":\"1263091447981146112\",\"deviceType\":1,\"oldDevId\":\"\",\"online\":true,\"pid\":\"5guzuovevxnu83sa\",\"projectId\":\"397406318190661989\",\"spaceId\":\"1816291698519584809\"},\"messageId\":\"1267781033262059520\",\"t\":1722304152562}"
+
+	msg.Value = sarama.StringEncoder(externalJSON)
+
+	//msg.Value = sarama.StringEncoder("{\"bizCode\":\"homeOwnerTransfer\",\"bizData\":{\"newOwnerUid\":\"38015480929411072\",\"oldOwnerUid\":\"365924984302178304\"},\"ownerId\":\"10783\",\"uid\":\"365924984302178304\"}")
 	// 连接kafka
+	//client, err := sarama.NewSyncProducer([]string{"10.6.101.102:9092"}, config)
 	client, err := sarama.NewSyncProducer([]string{"10.202.244.23:31093"}, config)
 	if err != nil {
 		fmt.Println("producer closed, err:", err)

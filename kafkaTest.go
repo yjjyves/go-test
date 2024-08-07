@@ -14,7 +14,7 @@ func main() {
 
 	// 构造一个消息
 	msg := &sarama.ProducerMessage{}
-	msg.Topic = "community_device_change"
+	msg.Topic = "community_device_change1"
 	externalJSON := "{\"bizCode\":\"deleteDevice\",\"data\":{\"bizCode\":\"deleteDevice\",\"communityDeviceId\":\"1266451241103265792\",\"devId\":\"1263091447981146112\",\"deviceType\":1,\"oldDevId\":\"\",\"online\":true,\"pid\":\"5guzuovevxnu83sa\",\"projectId\":\"397406318190661989\",\"spaceId\":\"1816291698519584809\"},\"messageId\":\"1267781033262059520\",\"t\":1722304152562}"
 
 	msg.Value = sarama.StringEncoder(externalJSON)
